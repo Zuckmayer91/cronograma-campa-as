@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Campañas (Local)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        h1, h2, h3, .font-lexend { font-family: 'Lexend', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; height: auto; margin: auto; }
+        .nav-link.active { color: #2563eb; font-weight: 600; }
+        .tab-btn.active { background-color: #2563eb; color: #ffffff; }
+        .email-nav-btn.active { background-color: #eef2ff; color: #3730a3; font-weight: 600; }
+        [contenteditable="true"]:hover { outline: 1px dashed #9ca3af; }
+        [contenteditable="true"]:focus { outline: 2px solid #2563eb; background-color: #f0f3ff; }
+        .page { display: none; }
+        .page.active { display: block; }
+        #save-notification { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: #16a34a; color: white; padding: 10px 20px; border-radius: 8px; z-index: 1000; opacity: 0; transition: opacity 0.5s, transform 0.5s; visibility: hidden; }
+        #save-notification.show { opacity: 1; transform: translate(-50%, -10px); visibility: visible; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Contenedor Principal de la App -->
+    <div id="app-container">
+
+        <!-- PÁGINA DE LOGIN -->
+        <div id="login-page" class="page active">
+            <div class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+                <div class="w-full max-w-md">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="font-lexend text-3xl font-bold text-center text-slate-900 mb-2">Bienvenido</h2>
+                        <p class="text-center text-slate-500 mb-8">Inicia sesión para gestionar tus campañas.</p>
+                        
+                        <div id="auth-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                            <strong class="font-bold">Error:</strong>
+                            <span class="block sm:inline" id="auth-error-message"></span>
+                        </div>
+                        
+                        <form id="login-form" class="space-y-6">
+                            <div>
+                                <label for="email" class="text-sm font-medium text-slate-700">Correo Electrónico</label>
+                                <input type="email" id="email" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="password" class="text-sm font-medium text-slate-700">Contraseña</label>
+                                <input type="password" id="password" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">Iniciar Sesión</button>
+                        </form>
+                        <p class="text-center text-sm text-slate-500 mt-6">
+                            ¿No tienes una cuenta? <a href="#" id="show-register" class="font-semibold text-blue-600 hover:underline">Regístrate aquí</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PÁGINA DE REGISTRO -->
+        <div id="register-page" class="page">
+             <div class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+                <div class="w-full max-w-md">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="font-lexend text-3xl font-bold text-center text-slate-900 mb-2">Crear Cuenta</h2>
+                        <p class="text-center text-slate-500 mb-8">Completa tus datos para empezar.</p>
+                         <div id="register-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                            <strong class="font-bold">Error:</strong>
+                            <span class="block sm:inline" id="register-error-message"></span>
+                        </div>
+                        <form id="register-form" class="space-y-6">
+                            <div>
+                                <label for="register-email" class="text-sm font-medium text-slate-700">Correo Electrónico</label>
+                                <input type="email" id="register-email" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="register-password" class="text-sm font-medium text-slate-700">Contraseña</label>
+                                <input type="password" id="register-password" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">Registrarme</button>
+                        </form>
+                        <p class="text-center text-sm text-slate-500 mt-6">
+                            ¿Ya tienes una cuenta? <a href="#" id="show-login" class="font-semibold text-blue-600 hover:underline">Inicia sesión</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PÁGINA DE INICIO (DASHBOARD) -->
+        <div id="home-page" class="page">
+             <header class="bg-white shadow-sm">
+                <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center py-4">
+                        <h1 class="font-lexend text-xl font-bold text-slate-900">Mis Campañas</h1>
+                        <button id="logout-btn" class="text-sm font-medium text-slate-600 hover:text-blue-600">Cerrar Sesión</button>
+                    </div>
+                </nav>
+            </header>
+            <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex justify-end mb-8">
+                    <button id="create-campaign-btn" class="bg-blue-600 text-white font-bold py-2 px-5 rounded-lg hover:bg-blue-700 transition-colors">
+                        + Crear Nueva Campaña
+                    </button>
+                </div>
+                <div id="campaign-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Las campañas se cargarán aquí -->
+                </div>
+            </main>
+        </div>
+
+        <!-- PÁGINA DE LA CAMPAÑA (EDITOR) -->
+        <div id="campaign-page" class="page">
+            <!-- El contenido original de tu plantilla va aquí -->
+            <header class="bg-white shadow-sm sticky top-0 z-50">
+                <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center py-4">
+                         <button id="back-to-home-btn" class="text-sm font-medium text-slate-600 hover:text-blue-600 mr-4">← Volver</button>
+                        <div id="header-title" contenteditable="true" class="font-lexend text-xl font-bold text-slate-900 flex-grow">
+                            Plan de Campaña: Palo Alto
+                        </div>
+                        <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                            <a href="#objetivo" class="nav-link hover:text-blue-600 transition-colors">Estrategia</a>
+                            <a href="#ejecucion" class="nav-link hover:text-blue-600 transition-colors">Ejecución</a>
+                            <a href="#recursos" class="nav-link hover:text-blue-600 transition-colors">Recursos</a>
+                            <a href="#kpis" class="nav-link hover:text-blue-600 transition-colors">Resultados</a>
+                            <a href="#aprobacion" class="nav-link hover:text-blue-600 transition-colors">Aprobación</a>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+
+            <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <section id="objetivo" class="mb-20 text-center"><!-- ... --></section>
+                 <h1 id="main-title" contenteditable="true" class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Campaña Preventa: Palo Alto</h1>
+                 <p id="main-description" contenteditable="true" class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">Plan de lanzamiento para la primera semana, enfocado en generar aspiración y descubrimiento del proyecto 'Palo Alto' en nuestra base de datos.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <!-- ... Tu contenido de métricas aquí ... -->
+                 </div>
+                <section id="ejecucion" class="mb-20"><!-- ... --></section>
+                <section id="recursos" class="mb-20"><!-- ... --></section>
+                <section id="kpis" class="mb-20"><!-- ... --></section>
+                <section id="aprobacion"><!-- ... --></section>
+            </main>
+            <footer class="text-center py-8">
+                <p class="text-sm text-slate-500">&copy; 2025 Asesorías y Parcelaciones CH. Presentación Interna.</p>
+            </footer>
+        </div>
+
+    </div>
+
+    <!-- Elemento para la notificación de guardado -->
+    <div id="save-notification">¡Guardado!</div>
+    
+    <script>
+        // Lógica de la aplicación con localStorage
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- GESTIÓN DE PÁGINAS ---
+            const pages = document.querySelectorAll('.page');
+            const showRegisterLink = document.getElementById('show-register');
+            const showLoginLink = document.getElementById('show-login');
+            const backToHomeBtn = document.getElementById('back-to-home-btn');
+
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.toggle('active', page.id === pageId);
+                });
+            }
+            
+            showRegisterLink.addEventListener('click', (e) => { e.preventDefault(); showPage('register-page'); });
+            showLoginLink.addEventListener('click', (e) => { e.preventDefault(); showPage('login-page'); });
+            backToHomeBtn.addEventListener('click', () => showPage('home-page'));
+
+
+            // --- LÓGICA DE AUTENTICACIÓN (SIMULADA CON LOCALSTORAGE) ---
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const logoutBtn = document.getElementById('logout-btn');
+            const authError = document.getElementById('auth-error');
+            const authErrorMessage = document.getElementById('auth-error-message');
+            const registerError = document.getElementById('register-error');
+            const registerErrorMessage = document.getElementById('register-error-message');
+
+            function getStoredUsers() {
+                return JSON.parse(localStorage.getItem('campaign_app_users')) || [];
+            }
+
+            function saveUsers(users) {
+                localStorage.setItem('campaign_app_users', JSON.stringify(users));
+            }
+
+            function setCurrentUser(user) {
+                sessionStorage.setItem('campaign_app_currentUser', JSON.stringify(user));
+            }
+
+            function getCurrentUser() {
+                return JSON.parse(sessionStorage.getItem('campaign_app_currentUser'));
+            }
+
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const users = getStoredUsers();
+
+                if (users.find(u => u.email === email)) {
+                    registerErrorMessage.textContent = 'Este correo ya está registrado.';
+                    registerError.classList.remove('hidden');
+                    return;
+                }
+
+                users.push({ email, password });
+                saveUsers(users);
+                alert('¡Registro exitoso! Ahora puedes iniciar sesión.');
+                showPage('login-page');
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const users = getStoredUsers();
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    setCurrentUser({ email });
+                    loadCampaignsForCurrentUser();
+                    showPage('home-page');
+                } else {
+                    authErrorMessage.textContent = 'Correo o contraseña incorrectos.';
+                    authError.classList.remove('hidden');
+                }
+            });
+            
+            logoutBtn.addEventListener('click', () => {
+                sessionStorage.removeItem('campaign_app_currentUser');
+                showPage('login-page');
+            });
+
+
+            // --- LÓGICA DE CAMPAÑAS (CRUD CON LOCALSTORAGE) ---
+            const campaignList = document.getElementById('campaign-list');
+            const createCampaignBtn = document.getElementById('create-campaign-btn');
+            let activeCampaignId = null;
+
+            function getCampaignsForUser(email) {
+                 return JSON.parse(localStorage.getItem(`campaigns_${email}`)) || [];
+            }
+            
+            function saveCampaignsForUser(email, campaigns) {
+                localStorage.setItem(`campaigns_${email}`, JSON.stringify(campaigns));
+            }
+
+            function loadCampaignsForCurrentUser() {
+                const user = getCurrentUser();
+                if (!user) return;
+                
+                campaignList.innerHTML = '';
+                const campaigns = getCampaignsForUser(user.email);
+                
+                if (campaigns.length === 0) {
+                     campaignList.innerHTML = `<p class="text-slate-500 col-span-full text-center">No tienes campañas. ¡Crea una para empezar!</p>`;
+                } else {
+                    campaigns.forEach(campaign => {
+                        const campaignCard = document.createElement('div');
+                        campaignCard.className = 'bg-white p-6 rounded-xl shadow-lg border hover:shadow-xl transition-shadow cursor-pointer';
+                        campaignCard.innerHTML = `
+                            <h3 class="font-lexend text-xl font-bold text-slate-900 truncate">${campaign.data.content?.['header-title'] || campaign.name}</h3>
+                            <p class="text-sm text-slate-500 mt-2">ID: ${campaign.id}</p>
+                            <div class="mt-4 flex justify-end">
+                                <button data-id="${campaign.id}" class="edit-btn text-sm font-semibold text-blue-600 hover:underline">Editar</button>
+                                <button data-id="${campaign.id}" class="delete-btn text-sm font-semibold text-red-600 hover:underline ml-4">Eliminar</button>
+                            </div>
+                        `;
+                        campaignList.appendChild(campaignCard);
+                    });
+                }
+            }
+            
+            createCampaignBtn.addEventListener('click', () => {
+                const campaignName = prompt("Introduce un nombre para la nueva campaña:", "Nueva Campaña");
+                if (campaignName && campaignName.trim() !== "") {
+                    const user = getCurrentUser();
+                    const campaigns = getCampaignsForUser(user.email);
+                    const newCampaign = {
+                        id: `campaign_${Date.now()}`,
+                        name: campaignName.trim(),
+                        data: {
+                           content: { 'header-title': campaignName.trim() } // Dato inicial
+                        }
+                    };
+                    campaigns.push(newCampaign);
+                    saveCampaignsForUser(user.email, campaigns);
+                    loadCampaignsForCurrentUser();
+                    loadCampaignEditor(newCampaign.id);
+                }
+            });
+            
+            campaignList.addEventListener('click', (e) => {
+                if (e.target.classList.contains('edit-btn')) {
+                    const campaignId = e.target.dataset.id;
+                    loadCampaignEditor(campaignId);
+                }
+                 if (e.target.classList.contains('delete-btn')) {
+                    const campaignId = e.target.dataset.id;
+                    if(confirm("¿Estás seguro de que quieres eliminar esta campaña?")) {
+                       const user = getCurrentUser();
+                       let campaigns = getCampaignsForUser(user.email);
+                       campaigns = campaigns.filter(c => c.id !== campaignId);
+                       saveCampaignsForUser(user.email, campaigns);
+                       loadCampaignsForCurrentUser();
+                    }
+                }
+            });
+
+            function loadCampaignEditor(campaignId) {
+                const user = getCurrentUser();
+                const campaigns = getCampaignsForUser(user.email);
+                const campaign = campaigns.find(c => c.id === campaignId);
+                activeCampaignId = campaignId;
+
+                if (campaign) {
+                    // Cargar todos los datos de 'campaign.data' en la UI del editor
+                    // Por ejemplo, los textos editables:
+                    if(campaign.data.content) {
+                        for(const [id, value] of Object.entries(campaign.data.content)) {
+                            const el = document.getElementById(id);
+                            if (el) el.innerHTML = value;
+                        }
+                    }
+                    // Aquí iría la lógica para cargar KPIs, emails, etc.
+                    showPage('campaign-page');
+                }
+            }
+
+            // Función para guardar cambios del editor en localStorage
+            function saveCampaignData(key, value) {
+                if (!activeCampaignId) return;
+                const user = getCurrentUser();
+                let campaigns = getCampaignsForUser(user.email);
+                const campaignIndex = campaigns.findIndex(c => c.id === activeCampaignId);
+                if (campaignIndex > -1) {
+                    // Usamos una sintaxis para manejar claves anidadas como 'content.header-title'
+                    const keys = key.split('.');
+                    let current = campaigns[campaignIndex].data;
+                    for (let i = 0; i < keys.length - 1; i++) {
+                        current[keys[i]] = current[keys[i]] || {};
+                        current = current[keys[i]];
+                    }
+                    current[keys[keys.length - 1]] = value;
+                    
+                    saveCampaignsForUser(user.email, campaigns);
+                    showSaveNotification();
+                }
+            }
+
+            // --- INICIALIZACIÓN DE LA APP ---
+            function initApp() {
+                const user = getCurrentUser();
+                if (user) {
+                    loadCampaignsForCurrentUser();
+                    showPage('home-page');
+                } else {
+                    showPage('login-page');
+                }
+                
+                // --- Re-conectar listeners del editor para que guarden en localStorage ---
+                document.querySelectorAll('[contenteditable="true"]').forEach(element => {
+                    element.addEventListener('blur', (e) => {
+                        saveCampaignData(`content.${e.target.id}`, e.target.innerHTML);
+                    });
+                });
+                
+                // Aquí conectarías los listeners de los sliders, inputs de KPIs, etc.
+                // a la función saveCampaignData.
+            }
+
+            initApp();
+            
+            function showSaveNotification() {
+                const notification = document.getElementById('save-notification');
+                notification.textContent = '¡Cambios guardados localmente!';
+                notification.classList.add('show');
+                setTimeout(() => notification.classList.remove('show'), 3000);
+            }
+
+        });
+    </script>
+</body>
+</html>
