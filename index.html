@@ -22,6 +22,16 @@
         .page.active { display: block; }
         #save-notification { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: #16a34a; color: white; padding: 10px 20px; border-radius: 8px; z-index: 1000; opacity: 0; transition: opacity 0.5s, transform 0.5s; visibility: hidden; }
         #save-notification.show { opacity: 1; transform: translate(-50%, -10px); visibility: visible; }
+        /* Estilos para el nuevo fondo del login */
+        .login-bg {
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Placeholder color para inputs en el login */
+        .form-input::placeholder {
+            color: #d1d5db;
+        }
     </style>
 </head>
 <body class="text-slate-800">
@@ -31,30 +41,38 @@
 
         <!-- PÁGINA DE LOGIN -->
         <div id="login-page" class="page active">
-            <div class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+            <div class="min-h-screen login-bg flex items-center justify-center p-4">
                 <div class="w-full max-w-md">
-                    <div class="bg-white rounded-xl shadow-lg p-8">
-                        <h2 class="font-lexend text-3xl font-bold text-center text-slate-900 mb-2">Bienvenido</h2>
-                        <p class="text-center text-slate-500 mb-8">Inicia sesión para gestionar tus campañas.</p>
+                    <div class="bg-black/30 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg p-8 text-white">
+                        <div class="flex justify-center mb-6">
+                            <img src="https://ftyatux.stripocdn.email/content/guids/CABINET_50652b5a354224171e7e83e2fd8ffd668257837623729cd52dd9400f741cdab2/images/upscalemediatransformedremovebgpreview.png" alt="Logo" class="w-32 h-auto">
+                        </div>
+                        <h2 class="font-lexend text-3xl font-bold text-center mb-2">Bienvenido</h2>
+                        <p class="text-center text-slate-300 mb-8">Inicia sesión para gestionar tus campañas.</p>
                         
-                        <div id="auth-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                        <div id="auth-error" class="hidden bg-red-500/50 border border-red-500 text-white px-4 py-3 rounded-lg relative mb-6" role="alert">
                             <strong class="font-bold">Error:</strong>
                             <span class="block sm:inline" id="auth-error-message"></span>
                         </div>
                         
                         <form id="login-form" class="space-y-6">
                             <div>
-                                <label for="email" class="text-sm font-medium text-slate-700">Correo Electrónico</label>
-                                <input type="email" id="email" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <label for="email" class="text-sm font-medium text-slate-200">Correo Electrónico</label>
+                                <input type="email" id="email" required class="form-input mt-1 w-full p-3 bg-white/10 border border-white/30 rounded-lg focus:ring-2 focus:ring-blue-400 placeholder-slate-400">
                             </div>
                             <div>
-                                <label for="password" class="text-sm font-medium text-slate-700">Contraseña</label>
-                                <input type="password" id="password" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <label for="password" class="text-sm font-medium text-slate-200">Contraseña</label>
+                                <div class="relative mt-1">
+                                    <input type="password" id="password" required class="form-input w-full p-3 bg-white/10 border border-white/30 rounded-lg focus:ring-2 focus:ring-blue-400 placeholder-slate-400 pr-10">
+                                    <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-300 hover:text-white">
+                                        <!-- SVG icon will be injected here by JS -->
+                                    </button>
+                                </div>
                             </div>
-                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">Iniciar Sesión</button>
+                            <button type="submit" class="w-full bg-white text-blue-700 font-bold py-3 px-4 rounded-lg hover:bg-slate-200 transition-colors">Iniciar Sesión</button>
                         </form>
-                        <p class="text-center text-sm text-slate-500 mt-6">
-                            ¿No tienes una cuenta? <a href="#" id="show-register" class="font-semibold text-blue-600 hover:underline">Regístrate aquí</a>
+                        <p class="text-center text-sm text-slate-300 mt-6">
+                            ¿No tienes una cuenta? <a href="#" id="show-register" class="font-semibold text-white hover:underline">Regístrate aquí</a>
                         </p>
                     </div>
                 </div>
@@ -63,28 +81,36 @@
         
         <!-- PÁGINA DE REGISTRO -->
         <div id="register-page" class="page">
-             <div class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+             <div class="min-h-screen login-bg flex items-center justify-center p-4">
                 <div class="w-full max-w-md">
-                    <div class="bg-white rounded-xl shadow-lg p-8">
-                        <h2 class="font-lexend text-3xl font-bold text-center text-slate-900 mb-2">Crear Cuenta</h2>
-                        <p class="text-center text-slate-500 mb-8">Completa tus datos para empezar.</p>
-                         <div id="register-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                    <div class="bg-black/30 backdrop-blur-xl border border-white/20 rounded-2xl shadow-lg p-8 text-white">
+                        <div class="flex justify-center mb-6">
+                            <img src="https://ftyatux.stripocdn.email/content/guids/CABINET_50652b5a354224171e7e83e2fd8ffd668257837623729cd52dd9400f741cdab2/images/upscalemediatransformedremovebgpreview.png" alt="Logo" class="w-32 h-auto">
+                        </div>
+                        <h2 class="font-lexend text-3xl font-bold text-center mb-2">Crear Cuenta</h2>
+                        <p class="text-center text-slate-300 mb-8">Completa tus datos para empezar.</p>
+                         <div id="register-error" class="hidden bg-red-500/50 border border-red-500 text-white px-4 py-3 rounded-lg relative mb-6" role="alert">
                             <strong class="font-bold">Error:</strong>
                             <span class="block sm:inline" id="register-error-message"></span>
                         </div>
                         <form id="register-form" class="space-y-6">
                             <div>
-                                <label for="register-email" class="text-sm font-medium text-slate-700">Correo Electrónico</label>
-                                <input type="email" id="register-email" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <label for="register-email" class="text-sm font-medium text-slate-200">Correo Electrónico</label>
+                                <input type="email" id="register-email" required class="form-input mt-1 w-full p-3 bg-white/10 border border-white/30 rounded-lg focus:ring-2 focus:ring-blue-400 placeholder-slate-400">
                             </div>
                             <div>
-                                <label for="register-password" class="text-sm font-medium text-slate-700">Contraseña</label>
-                                <input type="password" id="register-password" required class="mt-1 w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <label for="register-password" class="text-sm font-medium text-slate-200">Contraseña</label>
+                                <div class="relative mt-1">
+                                    <input type="password" id="register-password" required class="form-input w-full p-3 bg-white/10 border border-white/30 rounded-lg focus:ring-2 focus:ring-blue-400 placeholder-slate-400 pr-10">
+                                    <button type="button" id="toggle-register-password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-300 hover:text-white">
+                                        <!-- SVG icon will be injected here by JS -->
+                                    </button>
+                                </div>
                             </div>
-                            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors">Registrarme</button>
+                            <button type="submit" class="w-full bg-white text-blue-700 font-bold py-3 px-4 rounded-lg hover:bg-slate-200 transition-colors">Registrarme</button>
                         </form>
-                        <p class="text-center text-sm text-slate-500 mt-6">
-                            ¿Ya tienes una cuenta? <a href="#" id="show-login" class="font-semibold text-blue-600 hover:underline">Inicia sesión</a>
+                        <p class="text-center text-sm text-slate-300 mt-6">
+                            ¿Ya tienes una cuenta? <a href="#" id="show-login" class="font-semibold text-white hover:underline">Inicia sesión</a>
                         </p>
                     </div>
                 </div>
@@ -175,6 +201,32 @@
             showRegisterLink.addEventListener('click', (e) => { e.preventDefault(); showPage('register-page'); });
             showLoginLink.addEventListener('click', (e) => { e.preventDefault(); showPage('login-page'); });
             backToHomeBtn.addEventListener('click', () => showPage('home-page'));
+
+
+            // --- LÓGICA DE MOSTRAR/OCULTAR CONTRASEÑA ---
+            const passwordInput = document.getElementById('password');
+            const togglePasswordBtn = document.getElementById('toggle-password');
+            const registerPasswordInput = document.getElementById('register-password');
+            const toggleRegisterPasswordBtn = document.getElementById('toggle-register-password');
+
+            const eyeIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+            const eyeOffIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" x2="22" y1="2" y2="22"></line></svg>`;
+
+            togglePasswordBtn.innerHTML = eyeIconSVG;
+            toggleRegisterPasswordBtn.innerHTML = eyeIconSVG;
+
+            function togglePasswordVisibility(input, button) {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.innerHTML = eyeOffIconSVG;
+                } else {
+                    input.type = 'password';
+                    button.innerHTML = eyeIconSVG;
+                }
+            }
+
+            togglePasswordBtn.addEventListener('click', () => togglePasswordVisibility(passwordInput, togglePasswordBtn));
+            toggleRegisterPasswordBtn.addEventListener('click', () => togglePasswordVisibility(registerPasswordInput, toggleRegisterPasswordBtn));
 
 
             // --- LÓGICA DE AUTENTICACIÓN (SIMULADA CON LOCALSTORAGE) ---
@@ -393,3 +445,4 @@
     </script>
 </body>
 </html>
+
