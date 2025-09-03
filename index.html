@@ -122,19 +122,26 @@
              <header class="bg-white shadow-sm">
                 <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex justify-between items-center py-4">
-                        <h1 class="font-lexend text-xl font-bold text-slate-900">Mis Campañas</h1>
+                        <div class="flex items-center gap-4">
+                             <img src="https://ftyatux.stripocdn.email/content/guids/CABINET_50652b5a354224171e7e83e2fd8ffd668257837623729cd52dd9400f741cdab2/images/upscalemediatransformedremovebgpreview.png" alt="Logo" class="w-10 h-auto">
+                             <h1 class="font-lexend text-xl font-bold text-slate-900">Mis Campañas</h1>
+                        </div>
                         <button id="logout-btn" class="text-sm font-medium text-slate-600 hover:text-blue-600">Cerrar Sesión</button>
                     </div>
                 </nav>
             </header>
             <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <div class="flex justify-end mb-8">
-                    <button id="create-campaign-btn" class="bg-blue-600 text-white font-bold py-2 px-5 rounded-lg hover:bg-blue-700 transition-colors">
-                        + Crear Nueva Campaña
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800">Todas las campañas</h2>
+                    <button id="create-campaign-btn" class="bg-blue-600 text-white font-bold py-2 px-5 rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>Crear Campaña</span>
                     </button>
                 </div>
-                <div id="campaign-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Las campañas se cargarán aquí -->
+                <div class="bg-white rounded-xl shadow-lg border border-slate-200">
+                    <div id="campaign-list" class="flex flex-col">
+                        <!-- Las campañas se cargarán aquí -->
+                    </div>
                 </div>
             </main>
         </div>
@@ -299,6 +306,11 @@
             const campaignList = document.getElementById('campaign-list');
             const createCampaignBtn = document.getElementById('create-campaign-btn');
             let activeCampaignId = null;
+            let openDropdownId = null;
+
+            const optionsIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-500"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>`;
+            const editIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`;
+            const deleteIconSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>`;
 
             function getCampaignsForUser(email) {
                  return JSON.parse(localStorage.getItem(`campaigns_${email}`)) || [];
@@ -315,21 +327,47 @@
                 campaignList.innerHTML = '';
                 const campaigns = getCampaignsForUser(user.email);
                 
+                const headerRow = `
+                    <div class="px-6 py-3 border-b-2 border-slate-200 bg-slate-50 rounded-t-xl flex justify-between">
+                        <div class="w-1/2 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Nombre de Campaña</div>
+                        <div class="w-1/4 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Fecha de Creación</div>
+                        <div class="w-1/4 text-right text-xs font-medium text-slate-500 uppercase tracking-wider pr-8">Acciones</div>
+                    </div>
+                `;
+                campaignList.insertAdjacentHTML('beforeend', headerRow);
+
                 if (campaigns.length === 0) {
-                     campaignList.innerHTML = `<p class="text-slate-500 col-span-full text-center">No tienes campañas. ¡Crea una para empezar!</p>`;
+                     campaignList.innerHTML += `<p class="text-slate-500 text-center p-6">No tienes campañas. ¡Crea una para empezar!</p>`;
                 } else {
                     campaigns.forEach(campaign => {
-                        const campaignCard = document.createElement('div');
-                        campaignCard.className = 'bg-white p-6 rounded-xl shadow-lg border hover:shadow-xl transition-shadow cursor-pointer';
-                        campaignCard.innerHTML = `
-                            <h3 class="font-lexend text-xl font-bold text-slate-900 truncate">${campaign.data.content?.['header-title'] || campaign.name}</h3>
-                            <p class="text-sm text-slate-500 mt-2">ID: ${campaign.id}</p>
-                            <div class="mt-4 flex justify-end">
-                                <button data-id="${campaign.id}" class="edit-btn text-sm font-semibold text-blue-600 hover:underline">Editar</button>
-                                <button data-id="${campaign.id}" class="delete-btn text-sm font-semibold text-red-600 hover:underline ml-4">Eliminar</button>
+                        const campaignRow = document.createElement('div');
+                        campaignRow.className = 'px-6 py-4 flex justify-between items-center border-b border-slate-200 last:border-b-0';
+                        campaignRow.innerHTML = `
+                            <div class="w-1/2">
+                                <h3 class="font-lexend font-bold text-slate-900 truncate">${campaign.data.content?.['header-title'] || campaign.name}</h3>
+                            </div>
+                            <div class="w-1/4">
+                                <p class="text-sm text-slate-500">${new Date(parseInt(campaign.id.split('_')[1])).toLocaleDateString()}</p>
+                            </div>
+                            <div class="w-1/4 flex justify-end">
+                                <div class="relative">
+                                    <button data-id="${campaign.id}" class="options-btn p-2 rounded-full hover:bg-slate-100">
+                                        ${optionsIconSVG}
+                                    </button>
+                                    <div id="dropdown-${campaign.id}" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-xl z-10 py-1 border border-slate-200">
+                                        <a href="#" data-id="${campaign.id}" class="edit-btn flex items-center gap-3 px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">
+                                            ${editIconSVG}
+                                            <span>Editar</span>
+                                        </a>
+                                        <a href="#" data-id="${campaign.id}" class="delete-btn flex items-center gap-3 px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                            ${deleteIconSVG}
+                                            <span>Eliminar</span>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         `;
-                        campaignList.appendChild(campaignCard);
+                        campaignList.appendChild(campaignRow);
                     });
                 }
             }
@@ -354,12 +392,28 @@
             });
             
             campaignList.addEventListener('click', (e) => {
-                if (e.target.classList.contains('edit-btn')) {
-                    const campaignId = e.target.dataset.id;
+                const optionsBtn = e.target.closest('.options-btn');
+                const editBtn = e.target.closest('.edit-btn');
+                const deleteBtn = e.target.closest('.delete-btn');
+
+                if (optionsBtn) {
+                    const campaignId = optionsBtn.dataset.id;
+                    const dropdown = document.getElementById(`dropdown-${campaignId}`);
+                    
+                    if (openDropdownId && openDropdownId !== campaignId) {
+                        document.getElementById(`dropdown-${openDropdownId}`).classList.add('hidden');
+                    }
+                    
+                    dropdown.classList.toggle('hidden');
+                    openDropdownId = dropdown.classList.contains('hidden') ? null : campaignId;
+                }
+
+                if (editBtn) {
+                    const campaignId = editBtn.dataset.id;
                     loadCampaignEditor(campaignId);
                 }
-                 if (e.target.classList.contains('delete-btn')) {
-                    const campaignId = e.target.dataset.id;
+                if (deleteBtn) {
+                    const campaignId = deleteBtn.dataset.id;
                     if(confirm("¿Estás seguro de que quieres eliminar esta campaña?")) {
                        const user = getCurrentUser();
                        let campaigns = getCampaignsForUser(user.email);
@@ -367,6 +421,13 @@
                        saveCampaignsForUser(user.email, campaigns);
                        loadCampaignsForCurrentUser();
                     }
+                }
+            });
+            
+            window.addEventListener('click', (e) => {
+                if (!e.target.closest('.options-btn') && openDropdownId) {
+                    document.getElementById(`dropdown-${openDropdownId}`).classList.add('hidden');
+                    openDropdownId = null;
                 }
             });
 
@@ -397,7 +458,6 @@
                 let campaigns = getCampaignsForUser(user.email);
                 const campaignIndex = campaigns.findIndex(c => c.id === activeCampaignId);
                 if (campaignIndex > -1) {
-                    // Usamos una sintaxis para manejar claves anidadas como 'content.header-title'
                     const keys = key.split('.');
                     let current = campaigns[campaignIndex].data;
                     for (let i = 0; i < keys.length - 1; i++) {
@@ -421,15 +481,11 @@
                     showPage('login-page');
                 }
                 
-                // --- Re-conectar listeners del editor para que guarden en localStorage ---
                 document.querySelectorAll('[contenteditable="true"]').forEach(element => {
                     element.addEventListener('blur', (e) => {
                         saveCampaignData(`content.${e.target.id}`, e.target.innerHTML);
                     });
                 });
-                
-                // Aquí conectarías los listeners de los sliders, inputs de KPIs, etc.
-                // a la función saveCampaignData.
             }
 
             initApp();
@@ -445,4 +501,5 @@
     </script>
 </body>
 </html>
+
 
