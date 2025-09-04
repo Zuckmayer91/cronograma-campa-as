@@ -3,16 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Chosen Palette: Corporate Wellness -->
-    <!-- Application Structure Plan: Se diseñó un tablero de control de una sola página con navegación fija. La estructura sigue un flujo lógico para un gerente: comienza con el objetivo principal (el QUÉ), explica la estrategia (el PORQUÉ), detalla el plan de ejecución interactivo (el CÓMO), muestra los recursos creativos (LOS ACTIVOS), visualiza los resultados esperados con un gráfico y controles deslizantes (el RESULTADO) y finaliza con la solicitud de aprobación (la ACCIÓN). Esta estructura facilita la comprensión rápida y la toma de decisiones al transformar un informe estático en una experiencia interactiva y digerible. -->
-    <!-- Visualization & Content Choices: 
-            - Objetivo Estratégico -> Informar -> Tarjetas de métricas clave -> Interacción: Resaltado al pasar el ratón -> Justificación: Presenta los datos más importantes de inmediato.
-            - Plan de Ejecución -> Organizar/Explorar -> Línea de tiempo horizontal interactiva (HTML/CSS/JS) -> Interacción: Clic para mostrar detalles -> Justificación: Transforma una lista de tareas en un flujo de campaña claro y atractivo.
-            - Recursos Creativos -> Organizar/Explorar -> Pestañas con editor visual WYSIWYG para emails (contentEditable) y campos de texto para SMS/WA -> Interacción: Subir, editar, guardar (Firestore) y descargar el HTML modificado -> Justificación: Se crea un flujo de trabajo colaborativo completo donde los cambios se guardan en la nube.
-            - KPIs y Proyecciones -> Comparar/Explorar/Registrar -> Gráfico de barras comparativo (Proyectado vs. Real), controles deslizantes para metas y campos de entrada para resultados reales (todo guardado en Firestore) -> Interacción: Ajustar metas e ingresar datos reales -> Justificación: Se crea un ciclo completo de planificación y seguimiento, comparando expectativas con la realidad en tiempo real.
-            - Aprobación -> Decidir/Registrar -> Sistema de estado interactivo con modal para feedback y opción para revertir la decisión (guardado en Firestore) -> Interacción: Aprobar, rechazar o solicitar cambios, y luego poder cambiar la decisión -> Justificación: El proceso de aprobación es ahora colaborativo y persistente en la nube.
-            - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-    <title>Tablero de Control: Campaña Palo Alto</title>
+    <title>Tablero de Control: Campaña "Invierte en tu Salud"</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +37,6 @@
             color: #3730a3;
             font-weight: 600;
         }
-        /* Estilos para los campos de texto editables */
         .editable-textarea {
             width: 100%;
             min-height: 120px;
@@ -63,20 +53,6 @@
             border-color: #2563eb;
             box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
         }
-        /* Estilos para contenido editable */
-        [contenteditable="true"] {
-            transition: background-color 0.3s, box-shadow 0.3s;
-            cursor: text;
-        }
-        [contenteditable="true"]:hover {
-            outline: 1px dashed #9ca3af;
-        }
-        [contenteditable="true"]:focus {
-            outline: 2px solid #2563eb;
-            box-shadow: 0 0 10px rgba(37, 99, 235, 0.1);
-            background-color: #f0f3ff;
-        }
-        /* Notificación de guardado */
         #save-notification {
             position: fixed;
             bottom: 20px;
@@ -96,6 +72,21 @@
             transform: translate(-50%, -10px);
             visibility: visible;
         }
+        /* Estilos para elementos editables */
+        [contenteditable="true"] {
+            cursor: text;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        [contenteditable="true"]:hover {
+             box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.3);
+             border-radius: 4px;
+        }
+        [contenteditable="true"]:focus {
+            outline: 2px solid #8b5cf6; /* Violet color */
+            background-color: #f5f3ff;
+            border-radius: 4px;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4);
+        }
     </style>
 </head>
 <body class="text-slate-800">
@@ -103,9 +94,10 @@
     <header class="bg-white shadow-sm sticky top-0 z-50">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-4">
-                <div id="header-title" contenteditable="true" class="font-lexend text-xl font-bold text-slate-900">
-                    Plan de Campaña: Palo Alto
-                </div>
+                 <a href="index.html" id="back-to-home-btn" class="text-sm font-medium text-slate-600 hover:text-blue-600 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Volver al Gestor
+                </a>
                 <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
                     <a href="#objetivo" class="nav-link hover:text-blue-600 transition-colors">Estrategia</a>
                     <a href="#ejecucion" class="nav-link hover:text-blue-600 transition-colors">Ejecución</a>
@@ -121,21 +113,21 @@
 
         <!-- SECCIÓN 1: OBJETIVO ESTRATÉGICO -->
         <section id="objetivo" class="mb-20 text-center">
-            <h1 id="main-title" contenteditable="true" class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Campaña Preventa: Palo Alto</h1>
-            <p id="main-description" contenteditable="true" class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">Plan de lanzamiento para la primera semana, enfocado en generar aspiración y descubrimiento del proyecto 'Palo Alto' en nuestra base de datos.</p>
+            <h1 id="main-title" contenteditable="true" class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Campaña "Invierte en tu Salud"</h1>
+            <p id="main-description" contenteditable="true" class="text-lg text-slate-600 max-w-3xl mx-auto mb-10">Un plan para reactivar nuestra base de datos, enfocándonos en una propuesta de valor que resuena con las necesidades actuales: el bienestar como la mejor inversión.</p>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                 <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
-                    <h3 id="metric1-value" contenteditable="true" class="font-lexend text-slate-900 text-3xl font-bold">2,650</h3>
-                    <p id="metric1-desc" contenteditable="true" class="text-sm text-slate-500">Contactos en Base de Datos</p>
+                    <h3 id="metric-1-value" contenteditable="true" class="font-lexend text-slate-900 text-3xl font-bold">2,650</h3>
+                    <p id="metric-1-desc" contenteditable="true" class="text-sm text-slate-500">Interesados en Base de Datos de email y Sms</p>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
-                    <h3 id="metric2-value" contenteditable="true" class="font-lexend text-slate-900 text-3xl font-bold">Aspiración y Descubrimiento</h3>
-                    <p id="metric2-desc" contenteditable="true" class="text-sm text-slate-500">Nuestro Mensaje Central</p>
+                    <h3 id="metric-2-value" contenteditable="true" class="font-lexend text-slate-900 text-3xl font-bold">Doble Inversión</h3>
+                    <p id="metric-2-desc" contenteditable="true" class="text-sm text-slate-500">Nuestro Mensaje Central</p>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
-                    <h3 id="metric3-value" contenteditable="true" class="font-lexend text-slate-900 text-3xl font-bold">Semana del 8 de Sept.</h3>
-                    <p id="metric3-desc" contenteditable="true" class="text-sm text-slate-500">Duración de la Campaña</p>
+                    <h3 id="metric-3-value" contenteditable="true" class="font-lexend text-slate-900 text-3xl font-bold">3 Días</h3>
+                    <p id="metric-3-desc" contenteditable="true" class="text-sm text-slate-500">Duración de la Campaña</p>
                 </div>
                 <div class="bg-blue-50 p-6 rounded-xl shadow-md border border-blue-200">
                     <h3 class="font-lexend text-slate-900 text-xl font-bold mb-2">Landing Page</h3>
@@ -150,21 +142,21 @@
         <!-- SECCIÓN 2: PLAN DE EJECUCIÓN -->
         <section id="ejecucion" class="mb-20">
             <div class="text-center mb-12">
-                <h2 id="execution-title" contenteditable="true" class="text-3xl font-bold text-slate-900 mb-3">Cronograma de la Semana</h2>
-                <p id="execution-desc" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto">Una cadencia multicanal para guiar al usuario desde la aspiración hasta la acción. Haga clic en cada fase para ver los detalles.</p>
+                <h2 id="execution-title" contenteditable="true" class="text-3xl font-bold text-slate-900 mb-3">Plan de Ejecución Multicanal</h2>
+                <p id="execution-description" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto">Una campaña secuencial de 3 días para guiar al usuario desde la conciencia hasta la decisión. Haga clic en cada fase para ver los detalles.</p>
             </div>
             <div class="flex flex-col md:flex-row bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
                 <div class="md:w-1/2 p-8">
                     <div id="timeline-details" class="transition-opacity duration-500">
                         <div class="border-l-4 border-blue-500 pl-4">
-                            <h3 id="detail-title" class="font-lexend text-2xl font-bold text-slate-900">Fase 1: Aspiración</h3>
-                            <p id="detail-day" class="text-sm font-medium text-blue-600 mb-3">Lunes, 8 de Sept.</p>
+                            <h3 id="detail-title" contenteditable="true" class="font-lexend text-2xl font-bold text-slate-900">Fase 1: Impacto y Conciencia</h3>
+                            <p id="detail-day" class="text-sm font-medium text-blue-600 mb-3">Día 1</p>
                         </div>
                         <p class="font-semibold text-slate-800 mt-4 mb-2">Objetivo:</p>
-                        <p id="detail-objective" class="text-slate-600 mb-4">Crear aspiración e introducir el sueño de vivir en un entorno tranquilo y natural.</p>
+                        <p id="detail-objective" contenteditable="true" class="text-slate-600 mb-4">Captar la atención con el nuevo ángulo emocional y presentar el "porqué" de la inversión en bienestar.</p>
                         <p class="font-semibold text-slate-800 mb-2">Acciones:</p>
                         <ul id="detail-actions" class="text-slate-600 list-disc list-inside space-y-1">
-                            <li>Envío de <strong>Email #1 (Descubre el Proyecto)</strong></li>
+                            {/* <!-- Las acciones se cargarán aquí dinámicamente --> */}
                         </ul>
                     </div>
                 </div>
@@ -172,19 +164,18 @@
                     <div class="w-full">
                         <div class="relative">
                             <div class="absolute left-0 top-1/2 w-full h-1 bg-slate-300 rounded-full" aria-hidden="true"></div>
-                            <!-- CAMBIO: Timeline de 3 Fases -->
                             <div class="relative flex justify-between items-center">
                                 <button data-day="1" class="timeline-dot z-10 flex flex-col items-center group cursor-pointer">
                                     <div class="w-6 h-6 bg-white border-4 border-blue-500 rounded-full transition-all"></div>
-                                    <span class="mt-2 text-sm font-semibold text-blue-600">Lunes 8</span>
+                                    <span id="timeline-day-1" contenteditable="true" class="mt-2 text-sm font-semibold text-blue-600">Día 1</span>
                                 </button>
                                 <button data-day="2" class="timeline-dot z-10 flex flex-col items-center group cursor-pointer">
                                     <div class="w-4 h-4 bg-white border-2 border-slate-400 rounded-full transition-all group-hover:border-blue-500 group-hover:scale-125"></div>
-                                    <span class="mt-3 text-sm font-medium text-slate-500 group-hover:text-blue-600">Miércoles 10</span>
+                                    <span id="timeline-day-2" contenteditable="true" class="mt-3 text-sm font-medium text-slate-500 group-hover:text-blue-600">Día 2</span>
                                 </button>
                                 <button data-day="3" class="timeline-dot z-10 flex flex-col items-center group cursor-pointer">
                                     <div class="w-4 h-4 bg-white border-2 border-slate-400 rounded-full transition-all group-hover:border-blue-500 group-hover:scale-125"></div>
-                                    <span class="mt-3 text-sm font-medium text-slate-500 group-hover:text-blue-600">Viernes 12</span>
+                                    <span id="timeline-day-3" contenteditable="true" class="mt-3 text-sm font-medium text-slate-500 group-hover:text-blue-600">Día 3</span>
                                 </button>
                             </div>
                         </div>
@@ -197,7 +188,7 @@
         <section id="recursos" class="mb-20">
             <div class="text-center mb-12">
                 <h2 id="resources-title" contenteditable="true" class="text-3xl font-bold text-slate-900 mb-3">Recursos de la Campaña (Editable)</h2>
-                <p id="resources-desc" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto">Previsualice y edite los activos creativos que se enviarán en cada canal. Los cambios se guardarán en la nube.</p>
+                <p id="resources-description" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto">Previsualice y edite los activos creativos. Los cambios se guardarán localmente en su navegador.</p>
             </div>
             <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-4 sm:p-6">
                 <!-- Tabs -->
@@ -219,19 +210,18 @@
                     <div id="emails-content" class="tab-pane">
                         <div class="flex flex-col lg:flex-row gap-6">
                             <div class="lg:w-1/4">
-                                <!-- CAMBIO: Navegación de 3 emails -->
                                 <nav class="flex flex-col space-y-1">
                                     <button data-email="1" class="email-nav-btn active text-left p-3 rounded-lg hover:bg-slate-100 transition-colors">
-                                        <span class="font-bold block">Email 1: Descubre el Sueño</span>
-                                        <span class="text-xs text-slate-500">Lunes, 8 de Sept.</span>
+                                        <span class="font-bold block">Email 1: Enfoque Salud</span>
+                                        <span class="text-xs text-slate-500">Día 1 - Conciencia</span>
                                     </button>
                                     <button data-email="2" class="email-nav-btn text-left p-3 rounded-lg hover:bg-slate-100 transition-colors">
-                                        <span class="font-bold block">Email 2: Recorrido Virtual</span>
-                                        <span class="text-xs text-slate-500">Miércoles, 10 de Sept.</span>
+                                        <span class="font-bold block">Email 2: Foco en Web</span>
+                                        <span class="text-xs text-slate-500">Día 2 - Consideración</span>
                                     </button>
                                     <button data-email="3" class="email-nav-btn text-left p-3 rounded-lg hover:bg-slate-100 transition-colors">
-                                        <span class="font-bold block">Email 3: Alerta de Preventa</span>
-                                        <span class="text-xs text-slate-500">Viernes, 12 de Sept.</span>
+                                        <span class="font-bold block">Email 3: Contacto WA</span>
+                                        <span class="text-xs text-slate-500">Día 3 - Decisión</span>
                                     </button>
                                 </nav>
                             </div>
@@ -251,19 +241,18 @@
                         </div>
                     </div>
                     <div id="sms-content" class="tab-pane hidden">
-                         <!-- CAMBIO: 3 mensajes de SMS -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div class="bg-slate-50 p-4 rounded-lg">
-                                <h4 class="font-bold text-slate-800 mb-2">SMS 1: Aspiracional</h4>
-                                <textarea id="sms-1-editor" class="editable-textarea">Tu futuro de tranquilidad te espera en Palo Alto. Descubre un nuevo estilo de vida. Conoce más aquí: [Link Corto]</textarea>
+                                <h4 class="font-bold text-slate-800 mb-2">SMS 1: Directo</h4>
+                                <textarea id="sms-1-editor" class="editable-textarea">Hola *|NOMBRE|*, invierte en tu activo más valioso: tu salud. Lotes campestres para una vida sin estrés. Conoce más aquí: https://aypch.com/lotes-campestres-valle-del-cauca/</textarea>
                             </div>
                             <div class="bg-slate-50 p-4 rounded-lg">
-                                <h4 class="font-bold text-slate-800 mb-2">SMS 2: Visual</h4>
-                                <textarea id="sms-2-editor" class="editable-textarea">Recorre Palo Alto desde tu celular. Mira la galería de tu futuro hogar aquí: [Link Corto]</textarea>
+                                <h4 class="font-bold text-slate-800 mb-2">SMS 2: Problema</h4>
+                                <textarea id="sms-2-editor" class="editable-textarea">¿Cansado del ruido y el afán? Tu bienestar es primero. Descubre tu refugio de paz en el Valle del Cauca. Info: https://aypch.com/lotes-campestres-valle-del-cauca/</textarea>
                             </div>
                             <div class="bg-slate-50 p-4 rounded-lg">
-                                <h4 class="font-bold text-slate-800 mb-2">SMS 3: Oferta</h4>
-                                <textarea id="sms-3-editor" class="editable-textarea">Alerta Preventa Palo Alto: Inscríbete y asegura un 20% de descuento exclusivo en tu lote. Válido hasta 30/Sep. [Link Corto]</textarea>
+                                <h4 class="font-bold text-slate-800 mb-2">SMS 3: Beneficio</h4>
+                                <textarea id="sms-3-editor" class="editable-textarea">Respira aire puro, vive tranquilo. Elige un futuro más saludable para ti y tu familia. Explora nuestros proyectos: https://aypch.com/lotes-campestres-valle-del-cauca/</textarea>
                             </div>
                         </div>
                         <div class="text-right mt-6">
@@ -271,19 +260,18 @@
                         </div>
                     </div>
                     <div id="whatsapp-content" class="tab-pane hidden">
-                        <!-- CAMBIO: 3 plantillas de WhatsApp -->
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                              <div class="bg-green-50 p-4 rounded-lg border border-green-200">
-                                <h4 class="font-bold text-green-800 mb-2">Plantilla 1: Conexión</h4>
-                                <textarea id="wa-1-editor" class="editable-textarea bg-white">¡Hola *|NOMBRE|*! 👋\n\n¿Has soñado con despertar rodeado de naturaleza? Tenemos algo que te va a encantar. Se llama Palo Alto y redefine la tranquilidad.\n\n✨ Dale un vistazo aquí: [Link]</textarea>
+                                <h4 class="font-bold text-green-800 mb-2">Plantilla 1: Inspiradora</h4>
+                                <textarea id="wa-1-editor" class="editable-textarea bg-white">¡Hola *|NOMBRE|*! 👋\n\n¿Has pensado cuánto vale tu tranquilidad? Te invitamos a descubrir nuestros proyectos campestres, diseñados para que tú y tu familia respiren aire puro.\n\n✨ Dale un vistazo aquí: https://aypch.com/lotes-campestres-valle-del-cauca/</textarea>
                             </div>
                              <div class="bg-green-50 p-4 rounded-lg border border-green-200">
-                                <h4 class="font-bold text-green-800 mb-2">Plantilla 2: Recorrido Virtual</h4>
-                                <textarea id="wa-2-editor" class="editable-textarea bg-white">¡Hola *|NOMBRE|*! 🌿\n\nTe invitamos a un recorrido virtual por Palo Alto. ¿Te imaginas despertar aquí todos los días?\n\n🎥 Ver el video/galería: [Link]</textarea>
+                                <h4 class="font-bold text-green-800 mb-2">Plantilla 2: Beneficios</h4>
+                                <textarea id="wa-2-editor" class="editable-textarea bg-white">¡Hola *|NOMBRE|*! 🌿 Tu salud te lo agradecerá.\n\nImagina un lugar donde puedas:\n✅ Despertar con la naturaleza.\n✅ Disfrutar de aire 100% puro.\n✅ Tener espacio para caminar y jugar.\n\n👉 Ver Proyectos: https://aypch.com/lotes-campestres-valle-del-cauca/</textarea>
                             </div>
                              <div class="bg-green-50 p-4 rounded-lg border border-green-200">
-                                <h4 class="font-bold text-green-800 mb-2">Plantilla 3: Preventa</h4>
-                                <textarea id="wa-3-editor" class="editable-textarea bg-white">¡No te quedes por fuera de la preventa de Palo Alto! 🌳\n\nAsegura tu 20% de descuento y empieza a construir tu sueño.\n\n¿Te gustaría agendar una llamada de 5 minutos para resolver tus dudas? Responde "SÍ" y coordinamos.</textarea>
+                                <h4 class="font-bold text-green-800 mb-2">Plantilla 3: Conversacional</h4>
+                                <textarea id="wa-3-editor" class="editable-textarea bg-white">¡Hola *|NOMBRE|*! Te saluda [Tu Nombre] de AYPCH.\n\nVi que te interesa mejorar tu calidad de vida. ¿Te gustaría recibir información exclusiva sobre nuestros proyectos sin ningún compromiso?\n\nPuedes ver todos los detalles en nuestro sitio web: https://aypch.com/lotes-campestres-valle-del-cauca/</textarea>
                             </div>
                         </div>
                         <div class="text-right mt-6">
@@ -297,8 +285,8 @@
         <!-- SECCIÓN 4: RESULTADOS DE LA CAMPAÑA -->
         <section id="kpis" class="mb-20">
             <div class="text-center mb-12">
-                <h2 id="kpi-title" contenteditable="true" class="text-3xl font-bold text-slate-900 mb-3">Resultados de la Campaña</h2>
-                <p id="kpi-desc" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto">Defina sus metas, registre los resultados reales y compare el rendimiento de la campaña en tiempo real.</p>
+                <h2 id="results-title" contenteditable="true" class="text-3xl font-bold text-slate-900 mb-3">Resultados de la Campaña</h2>
+                <p id="results-description" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto">Defina sus metas, registre los resultados reales y compare el rendimiento de la campaña en tiempo real.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -306,7 +294,7 @@
                 <div class="flex flex-col gap-8">
                     <!-- Metas y Proyecciones Card -->
                     <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
-                        <h3 id="goals-title" contenteditable="true" class="font-lexend text-xl font-bold text-slate-900 mb-6">Metas y Proyecciones</h3>
+                        <h3 class="font-lexend text-xl font-bold text-slate-900 mb-6">Metas y Proyecciones</h3>
                         <div class="space-y-5">
                             <div>
                                 <label for="open-rate-slider" class="block text-sm font-medium text-slate-700 mb-1">Tasa de Apertura de Correo (<span id="open-rate-value">25</span>%)</label>
@@ -324,21 +312,21 @@
                        <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                             <div>
                                 <p class="text-sm text-slate-500">Aperturas Proy.</p>
-                                <p id="projected-opens" class="font-lexend text-2xl font-bold text-slate-900">663</p>
+                                <p id="projected-opens" class="font-lexend text-2xl font-bold text-slate-900">413</p>
                             </div>
                             <div>
                                 <p class="text-sm text-slate-500">Clics Proy.</p>
-                                <p id="projected-leads" class="font-lexend text-2xl font-bold text-blue-600">66</p>
+                                <p id="projected-leads" class="font-lexend text-2xl font-bold text-blue-600">41</p>
                             </div>
                             <div>
                                 <p class="text-sm text-slate-500">Citas Proy.</p>
-                                <p id="projected-appointments" class="font-lexend text-2xl font-bold text-green-600">20</p>
+                                <p id="projected-appointments" class="font-lexend text-2xl font-bold text-green-600">12</p>
                             </div>
                         </div>
                     </div>
                     <!-- Resultados Reales Card -->
                     <div class="bg-white p-6 rounded-xl shadow-lg border border-slate-200">
-                        <h3 id="real-results-title" contenteditable="true" class="font-lexend text-xl font-bold text-slate-900 mb-6">Resultados Reales de la Campaña</h3>
+                        <h3 class="font-lexend text-xl font-bold text-slate-900 mb-6">Resultados Reales de la Campaña</h3>
                         <div class="space-y-4">
                             <div>
                                 <label for="real-opens-input" class="block text-sm font-medium text-slate-700">Correos con Apertura (Real)</label>
@@ -375,7 +363,7 @@
                     <!-- El estado de la aprobación se mostrará aquí -->
                 </div>
                 <div id="approval-pending-container">
-                    <p id="approval-desc" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto mb-8">Esta campaña está diseñada para maximizar el ROI de nuestra base de datos existente, utilizando una estrategia relevante y un plan de ejecución medible. Por favor, revise y tome una acción.</p>
+                    <p id="approval-description" contenteditable="true" class="text-slate-600 max-w-2xl mx-auto mb-8">Esta campaña está diseñada para maximizar el ROI de nuestra base de datos existente, utilizando una estrategia relevante y un plan de ejecución medible. Por favor, revise y tome una acción.</p>
                     <div class="flex justify-center items-center space-x-8 mb-8">
                         <div class="text-center">
                             <p class="text-sm text-slate-500 mb-1">Herramientas</p>
@@ -406,6 +394,12 @@
     <footer class="text-center py-8">
         <p class="text-sm text-slate-500">&copy; 2025 Asesorías y Parcelaciones CH. Presentación Interna.</p>
     </footer>
+
+    <!-- Botón flotante para guardar todo -->
+    <button id="save-all-btn" class="fixed bottom-5 right-5 bg-violet-600 text-white font-bold py-3 px-5 rounded-full shadow-lg hover:bg-violet-700 transition-transform hover:scale-105 z-50 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        Guardar Todo
+    </button>
 
     <!-- Elemento para la notificación de guardado -->
     <div id="save-notification">¡Guardado!</div>
@@ -438,37 +432,47 @@
     </div>
 
 
-    <script type="module">
-        // Importar funciones de Firebase
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // --- CONFIGURACIÓN DE FIREBASE ---
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : {
-                // Configuración de respaldo por si no se inyecta la variable global
-                apiKey: "YOUR_API_KEY",
-                authDomain: "YOUR_AUTH_DOMAIN",
-                projectId: "YOUR_PROJECT_ID",
-                storageBucket: "YOUR_STORAGE_BUCKET",
-                messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-                appId: "YOUR_APP_ID"
-            };
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'campaign-dashboard-app';
-
-        // Inicializar Firebase
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
-        
-        let campaignDocRef;
-        let campaignData = {}; // Variable para mantener el estado de los datos
-
+    <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const totalDatabase = 2650; 
+            const STORAGE_KEY = 'campaignDashboardData';
+            let campaignData = {}; // Objeto de estado global
+            
+            const totalDatabase = 2650;
+
+            // --- LÓGICA DE DATOS: LOCALSTORAGE ---
+            
+            function loadCampaignData() {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    campaignData = JSON.parse(savedData);
+                } else {
+                    campaignData = {
+                        textContent: null,
+                        emails: {},
+                        sms: {
+                            sms_1_content: document.getElementById('sms-1-editor').value,
+                            sms_2_content: document.getElementById('sms-2-editor').value,
+                            sms_3_content: document.getElementById('sms-3-editor').value,
+                        },
+                        whatsapp: {
+                             wa_1_content: document.getElementById('wa-1-editor').value,
+                             wa_2_content: document.getElementById('wa-2-editor').value,
+                             wa_3_content: document.getElementById('wa-3-editor').value,
+                        },
+                        kpis: {
+                            projections: { open_rate: 25, ctr: 10, lead_conversion: 30 },
+                            real_results: { opens: null, clicks: null, appointments: null }
+                        },
+                        approval: null,
+                        timeline: null // Se inicializará más tarde si no existe
+                    };
+                }
+            }
+            
+            function saveCampaignData(message = '¡Guardado en el navegador!') {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(campaignData));
+                showSaveNotification(message);
+            }
 
             // --- LÓGICA DE NOTIFICACIONES Y MODALES ---
             const notification = document.getElementById('save-notification');
@@ -517,66 +521,83 @@
                     confirmModal.classList.remove('flex');
                 }
             });
-            
-            // --- LÓGICA DE CONTENIDO EDITABLE ---
-            async function saveContentToFirestore(elementId, content) {
-                if (!campaignDocRef) return;
-                try {
-                    await updateDoc(campaignDocRef, { [`content.${elementId}`]: content });
-                    showSaveNotification('Texto guardado');
-                } catch (error) {
-                    console.error("Error saving content: ", error);
-                    showSaveNotification('Error al guardar texto', true);
-                }
-            }
-            
-            document.querySelectorAll('[contenteditable="true"]').forEach(element => {
-                element.addEventListener('blur', (e) => {
-                    saveContentToFirestore(e.target.id, e.target.innerHTML);
-                });
-            });
 
-
-            // --- LÓGICA DEL TIMELINE ---
+            // --- LÓGICA DEL TIMELINE (AHORA EDITABLE) ---
             const timelineDots = document.querySelectorAll('.timeline-dot');
             const detailTitle = document.getElementById('detail-title');
             const detailDay = document.getElementById('detail-day');
             const detailObjective = document.getElementById('detail-objective');
             const detailActions = document.getElementById('detail-actions');
             const timelineDetailsContainer = document.getElementById('timeline-details');
-            
-            // CAMBIO: Datos del timeline para 3 fases
-            const timelineData = {
-                '1': { title: 'Fase 1: Aspiración', day: 'Lunes, 8 de Sept.', objective: 'Crear aspiración e introducir el sueño de vivir en un entorno tranquilo y natural.', actions: ['Envío de <strong>Email #1 (Descubre el Proyecto)</strong>'] },
-                '2': { title: 'Fase 2: Conexión Visual', day: 'Miércoles, 10 de Sept.', objective: 'Fomentar una conexión personal y visual con el proyecto, invitando a los usuarios a imaginarse en el lugar.', actions: ['Envío de <strong>WhatsApp #1 (Recorrido Virtual)</strong>'] },
-                '3': { title: 'Fase 3: Oferta Inicial', day: 'Viernes, 12 de Sept.', objective: 'Notificar sobre el inicio de la preventa y comunicar una oferta exclusiva para generar urgencia y acción.', actions: ['Envío de <strong>SMS #1 (Alerta Preventa)</strong>'] }
+            let currentTimelineDay = '1';
+
+            const defaultTimelineData = {
+                '1': { title: 'Fase 1: Impacto y Conciencia', day: 'Día 1', objective: 'Captar la atención con el nuevo ángulo emocional y presentar el "porqué" de la inversión en bienestar.', actions: ['Envío masivo de <strong>Email #1 (Enfoque Salud)</strong>', 'Envío masivo de <strong>SMS #1</strong>'] },
+                '2': { title: 'Fase 2: Consideración y Tráfico', day: 'Día 2', objective: 'Dirigir el interés generado hacia nuestro sitio web para que exploren los proyectos y la propuesta de valor completa.', actions: ['Envío de <strong>Email #2 (Redirección a Web)</strong>', 'Envío de <strong>SMS #2</strong>'] },
+                '3': { title: 'Fase 3: Urgencia y Decisión', day: 'Día 3', objective: 'Crear un sentido de oportunidad y motivar a los interesados a no dejar pasar la decisión de invertir en su futuro.', actions: ['Envío de <strong>Email #3 (Resumen/Última Llamada)</strong>', 'Envío de <strong>SMS #3</strong>'] }
             };
+
+            function saveCurrentTimelinePhase() {
+                if (!campaignData.timeline) return;
+                const currentPhaseData = campaignData.timeline[currentTimelineDay];
+                if (!currentPhaseData) return;
+
+                currentPhaseData.title = detailTitle.innerHTML;
+                currentPhaseData.objective = detailObjective.innerHTML;
+                
+                const updatedActions = [];
+                detailActions.querySelectorAll('li').forEach(li => {
+                    updatedActions.push(li.innerHTML);
+                });
+                currentPhaseData.actions = updatedActions;
+            }
+
+            function loadTimelinePhase(day) {
+                const data = campaignData.timeline[day];
+                timelineDetailsContainer.style.opacity = 0;
+                setTimeout(() => {
+                    detailTitle.innerHTML = data.title;
+                    detailDay.innerHTML = data.day;
+                    detailObjective.innerHTML = data.objective;
+                    detailActions.innerHTML = data.actions.map(action => `<li contenteditable="true">${action}</li>`).join('');
+                    timelineDetailsContainer.style.opacity = 1;
+                }, 300);
+            }
+
+            function updateTimelineDotsUI(activeDay) {
+                 timelineDots.forEach(d => {
+                    const dotDiv = d.querySelector('div');
+                    const dotSpan = d.querySelector('span');
+                    const is_active = d.dataset.day === activeDay;
+
+                    dotDiv.classList.toggle('w-6', is_active);
+                    dotDiv.classList.toggle('h-6', is_active);
+                    dotDiv.classList.toggle('border-4', is_active);
+                    dotDiv.classList.toggle('border-blue-500', is_active);
+                    dotSpan.classList.toggle('text-blue-600', is_active);
+                    dotSpan.classList.toggle('font-semibold', is_active);
+
+                    dotDiv.classList.toggle('w-4', !is_active);
+                    dotDiv.classList.toggle('h-4', !is_active);
+                    dotDiv.classList.toggle('border-2', !is_active);
+                    dotDiv.classList.toggle('border-slate-400', !is_active);
+                    dotSpan.classList.toggle('text-slate-500', !is_active);
+                    dotSpan.classList.toggle('font-medium', !is_active);
+                });
+            }
 
             timelineDots.forEach(dot => {
                 dot.addEventListener('click', () => {
-                    const day = dot.dataset.day;
-                    const data = timelineData[day];
-                    timelineDetailsContainer.style.opacity = 0;
-                    setTimeout(() => {
-                        detailTitle.textContent = data.title;
-                        detailDay.textContent = data.day;
-                        detailObjective.textContent = data.objective;
-                        detailActions.innerHTML = data.actions.map(action => `<li>${action}</li>`).join('');
-                        timelineDetailsContainer.style.opacity = 1;
-                    }, 300);
-
-                    timelineDots.forEach(d => {
-                        d.querySelector('div').classList.remove('w-6', 'h-6', 'border-4', 'border-blue-500');
-                        d.querySelector('div').classList.add('w-4', 'h-4', 'border-2', 'border-slate-400');
-                        d.querySelector('span').classList.remove('text-blue-600', 'font-semibold');
-                        d.querySelector('span').classList.add('text-slate-500', 'font-medium');
-                    });
-                    dot.querySelector('div').classList.add('w-6', 'h-6', 'border-4', 'border-blue-500');
-                    dot.querySelector('div').classList.remove('w-4', 'h-4', 'border-2', 'border-slate-400');
-                    dot.querySelector('span').classList.add('text-blue-600', 'font-semibold');
-                    dot.querySelector('span').classList.remove('text-slate-500', 'font-medium');
+                    const newDay = dot.dataset.day;
+                    if (newDay === currentTimelineDay) return; 
+                    
+                    saveCurrentTimelinePhase();
+                    currentTimelineDay = newDay;
+                    loadTimelinePhase(newDay);
+                    updateTimelineDotsUI(newDay);
                 });
             });
+
 
             // --- LÓGICA DE RECURSOS ---
             const tabBtns = document.querySelectorAll('.tab-btn');
@@ -601,51 +622,33 @@
             const fileInput = document.getElementById('file-input');
             let currentEmailId = '1';
 
-            // CAMBIO: Plantillas de email en el código en lugar de URLs externas
             const emailTemplates = {
-                '1': `
-                    <!DOCTYPE html>
-                    <html>
-                    <head><title>Email 1</title></head>
-                    <body style="font-family: Arial, sans-serif; text-align: center; padding: 20px;">
-                        <h1 style="color: #333;">Imagina tu vida en Palo Alto</h1>
-                        <p style="color: #555;">Un futuro de tranquilidad te espera. Descubre un lugar donde la naturaleza y la comodidad se encuentran.</p>
-                        <img src="https://placehold.co/600x300/a7f3d0/333333?text=Palo+Alto" alt="Vista de Palo Alto" style="max-width: 100%; height: auto; border-radius: 8px; margin: 20px 0;">
-                        <a href="#" style="background-color: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold;">Descubre el Proyecto</a>
-                    </body>
-                    </html>`,
-                '2': `
-                    <!DOCTYPE html>
-                    <html>
-                    <head><title>Email 2</title></head>
-                    <body style="font-family: Arial, sans-serif; text-align: center; padding: 20px;">
-                        <h1 style="color: #333;">Te invitamos a un recorrido virtual</h1>
-                        <p style="color: #555;">¿Te imaginas despertar aquí? Explora la galería y los videos para sentir la magia de Palo Alto desde donde estés.</p>
-                         <img src="https://placehold.co/600x300/bae6fd/333333?text=Galer%C3%ADa+Virtual" alt="Galería Virtual" style="max-width: 100%; height: auto; border-radius: 8px; margin: 20px 0;">
-                        <a href="#" style="background-color: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold;">Ver la Galería</a>
-                    </body>
-                    </html>`,
-                '3': `
-                    <!DOCTYPE html>
-                    <html>
-                    <head><title>Email 3</title></head>
-                    <body style="font-family: Arial, sans-serif; text-align: center; padding: 20px;">
-                        <h1 style="color: #333;">¡Alerta de Preventa Exclusiva!</h1>
-                        <p style="color: #555;">Asegura tu lote en Palo Alto con un <strong>20% de descuento exclusivo</strong>. Esta oferta es por tiempo limitado. ¡No la dejes pasar!</p>
-                        <div style="background-color: #fefce8; border: 1px solid #fde047; padding: 15px; border-radius: 8px; margin: 20px 0;">
-                            <p style="font-size: 1.2em; font-weight: bold; margin:0;">Oferta válida hasta el 30 de Septiembre.</p>
-                        </div>
-                        <a href="#" style="background-color: #16a34a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; font-weight: bold;">Regístrate Ahora</a>
-                    </body>
-                    </html>`
+                '1': 'https://storage.googleapis.com/gemini-generative-ai-docs/1correo-salud-web.html',
+                '2': 'https://storage.googleapis.com/gemini-generative-ai-docs/2correo-salud-web.html',
+                '3': 'https://storage.googleapis.com/gemini-generative-ai-docs/3correo-salud-whatsapp.html'
             };
-            
-            async function updateEmailPreview(emailId, firestoreData) {
+
+            async function updateEmailPreview(emailId) {
                 currentEmailId = emailId;
                 const fieldName = `email_${emailId}_content`;
-                const savedContent = firestoreData && firestoreData.emails ? firestoreData.emails[fieldName] : null;
+                const savedContent = campaignData.emails ? campaignData.emails[fieldName] : null;
 
-                let content = savedContent || emailTemplates[emailId] || '<body><p>Plantilla no encontrada.</p></body>';
+                let content = '';
+                if (savedContent) {
+                    content = savedContent;
+                } else {
+                    try {
+                        const response = await fetch(emailTemplates[emailId]);
+                        if (response.ok) {
+                           content = await response.text();
+                        } else {
+                           content = '<body><p>Error al cargar la plantilla. Verifique que el archivo exista.</p></body>';
+                        }
+                    } catch (error) {
+                        console.error("Error fetching email template:", error);
+                        content = '<body><p>No se pudo conectar para cargar la plantilla.</p></body>';
+                    }
+                }
                 
                 emailPreview.srcdoc = content;
 
@@ -666,20 +669,13 @@
                 });
             }
 
-            async function saveEmailContentToFirestore() {
-                if (!campaignDocRef) return;
-                const fieldPath = `emails.email_${currentEmailId}_content`;
+            saveEmailBtn.addEventListener('click', () => {
+                const fieldPath = `email_${currentEmailId}_content`;
                 const newContent = emailPreview.contentDocument.documentElement.outerHTML;
-                try {
-                    await updateDoc(campaignDocRef, { [fieldPath]: newContent });
-                    showSaveNotification('¡Cambios guardados en la nube!');
-                } catch (error) {
-                    console.error("Error saving email to Firestore: ", error);
-                    showSaveNotification("Error al guardar los cambios.", true);
-                }
-            }
-
-            saveEmailBtn.addEventListener('click', saveEmailContentToFirestore);
+                if (!campaignData.emails) campaignData.emails = {};
+                campaignData.emails[fieldPath] = newContent;
+                saveCampaignData('Cambios de email guardados');
+            });
             
             downloadEmailBtn.addEventListener('click', () => {
                 const content = emailPreview.contentDocument.documentElement.outerHTML;
@@ -702,17 +698,14 @@
                 const file = event.target.files[0];
                 if (file && file.type === 'text/html') {
                     const reader = new FileReader();
-                    reader.onload = async (e) => {
+                    reader.onload = (e) => {
                         const content = e.target.result;
                         emailPreview.srcdoc = content;
-                        const fieldPath = `emails.email_${currentEmailId}_content`;
-                        try {
-                            await updateDoc(campaignDocRef, { [fieldPath]: content });
-                            showSaveNotification('¡Plantilla cargada y guardada!');
-                        } catch (error) {
-                            console.error("Error uploading email to Firestore: ", error);
-                            showSaveNotification("Error al subir la plantilla.", true);
-                        }
+                        
+                        const fieldPath = `email_${currentEmailId}_content`;
+                        if (!campaignData.emails) campaignData.emails = {};
+                        campaignData.emails[fieldPath] = content;
+                        saveCampaignData('¡Plantilla cargada y guardada!');
                     };
                     reader.readAsText(file);
                 } else {
@@ -723,48 +716,33 @@
 
             emailNavBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    updateEmailPreview(btn.dataset.email, campaignData);
+                    updateEmailPreview(btn.dataset.email);
                 });
             });
             
-            // CAMBIO: Lógica de SMS y WhatsApp para 3 mensajes
-            const smsEditors = Array.from({length: 3}, (_, i) => document.getElementById(`sms-${i+1}-editor`));
+            const smsEditors = [document.getElementById('sms-1-editor'), document.getElementById('sms-2-editor'), document.getElementById('sms-3-editor')];
             const saveSmsBtn = document.getElementById('save-sms-btn');
 
-            async function saveSmsToFirestore() {
-                if (!campaignDocRef) return;
-                const smsData = smsEditors.reduce((acc, editor, index) => {
-                    acc[`sms_${index+1}_content`] = editor.value;
-                    return acc;
-                }, {});
-                try {
-                    await setDoc(campaignDocRef, { sms: smsData }, { merge: true });
-                    showSaveNotification('¡Cambios de SMS guardados!');
-                } catch (error) {
-                    console.error("Error saving SMS to Firestore: ", error);
-                    showSaveNotification("Error al guardar los cambios de SMS.", true);
-                }
-            }
-            saveSmsBtn.addEventListener('click', saveSmsToFirestore);
+            saveSmsBtn.addEventListener('click', () => {
+                campaignData.sms = {
+                    sms_1_content: smsEditors[0].value,
+                    sms_2_content: smsEditors[1].value,
+                    sms_3_content: smsEditors[2].value,
+                };
+                saveCampaignData('Cambios de SMS guardados');
+            });
 
-            const waEditors = Array.from({length: 3}, (_, i) => document.getElementById(`wa-${i+1}-editor`));
+            const waEditors = [document.getElementById('wa-1-editor'), document.getElementById('wa-2-editor'), document.getElementById('wa-3-editor')];
             const saveWaBtn = document.getElementById('save-wa-btn');
             
-            async function saveWaToFirestore() {
-                if (!campaignDocRef) return;
-                const waData = waEditors.reduce((acc, editor, index) => {
-                    acc[`wa_${index+1}_content`] = editor.value;
-                    return acc;
-                }, {});
-                try {
-                    await setDoc(campaignDocRef, { whatsapp: waData }, { merge: true });
-                    showSaveNotification('¡Cambios de WhatsApp guardados!');
-                } catch (error) {
-                    console.error("Error saving WhatsApp to Firestore: ", error);
-                    showSaveNotification("Error al guardar los cambios de WhatsApp.", true);
-                }
-            }
-            saveWaBtn.addEventListener('click', saveWaToFirestore);
+            saveWaBtn.addEventListener('click', () => {
+                campaignData.whatsapp = {
+                    wa_1_content: waEditors[0].value,
+                    wa_2_content: waEditors[1].value,
+                    wa_3_content: waEditors[2].value,
+                };
+                saveCampaignData('Cambios de WhatsApp guardados');
+            });
 
             // --- LÓGICA DE KPIS Y GRÁFICO ---
             const openRateSlider = document.getElementById('open-rate-slider');
@@ -807,15 +785,23 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        y: { beginAtZero: true, ticks: { color: '#475569' } },
-                        x: { ticks: { color: '#475569' } }
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#475569' }
+                        },
+                        x: {
+                             ticks: { color: '#475569' }
+                        }
                     },
                     plugins: {
-                        legend: { position: 'top', labels: { color: '#475569' } },
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#475569' }
+                        },
                         title: {
                             display: true,
                             text: 'Rendimiento de la Campaña',
-                            color: '#1e293b',
+                            color: '#1e2b3b',
                             font: { size: 16, family: "'Lexend', sans-serif" }
                         }
                     }
@@ -857,47 +843,31 @@
                 updateChart();
             }
 
-            async function saveProjectionsToFirestore() {
-                if (!campaignDocRef) return;
-                try {
-                    await setDoc(campaignDocRef, {
-                        kpis: {
-                            projections: {
-                                open_rate: openRateSlider.value,
-                                ctr: ctrSlider.value,
-                                lead_conversion: leadConversionSlider.value
-                            }
-                        }
-                    }, { merge: true });
-                } catch (error) {
-                    console.error("Error saving projections to Firestore: ", error);
-                    showSaveNotification("Error al guardar proyecciones.", true);
-                }
+            function saveProjections() {
+                campaignData.kpis.projections = {
+                    open_rate: openRateSlider.value,
+                    ctr: ctrSlider.value,
+                    lead_conversion: leadConversionSlider.value
+                };
+                // This save is now handled by the global save button
             }
 
-            async function saveRealResultsToFirestore() {
-                if (!campaignDocRef) return;
-                const realData = {
+            function saveRealResults() {
+                campaignData.kpis.real_results = {
                     opens: Number(realOpensInput.value) || 0,
                     clicks: Number(realClicksInput.value) || 0,
                     appointments: Number(realAppointmentsInput.value) || 0,
                 };
-                try {
-                    await setDoc(campaignDocRef, { kpis: { real_results: realData } }, { merge: true });
-                    showSaveNotification('¡Resultados reales guardados!');
-                } catch (error) {
-                    console.error("Error saving real results to Firestore: ", error);
-                    showSaveNotification("Error al guardar los resultados.", true);
-                }
+                saveCampaignData('Resultados reales guardados');
             }
             
             openRateSlider.addEventListener('input', updateProjectionUI);
             ctrSlider.addEventListener('input', updateProjectionUI);
             leadConversionSlider.addEventListener('input', updateProjectionUI);
-            openRateSlider.addEventListener('change', saveProjectionsToFirestore);
-            ctrSlider.addEventListener('change', saveProjectionsToFirestore);
-            leadConversionSlider.addEventListener('change', saveProjectionsToFirestore);
-            saveRealResultsBtn.addEventListener('click', saveRealResultsToFirestore);
+            openRateSlider.addEventListener('change', saveProjections);
+            ctrSlider.addEventListener('change', saveProjections);
+            leadConversionSlider.addEventListener('change', saveProjections);
+            saveRealResultsBtn.addEventListener('click', saveRealResults);
             realOpensInput.addEventListener('input', updateChart);
             realClicksInput.addEventListener('input', updateChart);
             realAppointmentsInput.addEventListener('input', updateChart);
@@ -931,7 +901,7 @@
                 const formattedDate = new Date(date).toLocaleDateString('es-ES', options);
                 const resetBtnHTML = `<button id="reset-approval-btn" class="bg-white text-slate-700 font-semibold py-2 px-4 rounded-lg border border-slate-300 hover:bg-slate-100 text-sm">Cambiar Decisión</button>`;
 
-                switch(status) {
+                 switch(status) {
                     case 'Aprobado':
                         statusHTML = `<div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-r-lg" role="alert"><div class="flex justify-between items-center"><div><p class="font-bold text-lg">Campaña Aprobada</p><p class="text-sm">Decisión tomada el: ${formattedDate}</p></div>${resetBtnHTML}</div></div>`;
                         break;
@@ -945,29 +915,22 @@
                 approvalStatusContainer.innerHTML = statusHTML;
                 
                 document.getElementById('reset-approval-btn').addEventListener('click', () => {
-                    showConfirm('Cambiar Decisión', '¿Está seguro de que desea cambiar su decisión? El estado actual se borrará.', async () => {
-                        try {
-                            await setDoc(campaignDocRef, { approval: {} }, { merge: true });
-                        } catch (error) {
-                            console.error("Error resetting approval: ", error);
-                            showSaveNotification("Error al cambiar la decisión.", true);
-                        }
+                    showConfirm('Cambiar Decisión', '¿Está seguro de que desea cambiar su decisión? El estado actual se borrará.', () => {
+                        campaignData.approval = null;
+                        saveCampaignData('Decisión reiniciada');
+                        setApprovalState(null); // Actualiza la UI inmediatamente
                     });
                 });
             }
 
-            async function saveApprovalStatus(status, comments) {
-                const approvalData = {
+            function saveApprovalStatus(status, comments) {
+                campaignData.approval = {
                     status: status,
                     comments: comments,
                     date: new Date().toISOString()
                 };
-                try {
-                    await setDoc(campaignDocRef, { approval: approvalData }, { merge: true });
-                } catch (error) {
-                    console.error("Error saving approval status: ", error);
-                    showSaveNotification("Error al guardar la aprobación.", true);
-                }
+                saveCampaignData('Decisión de aprobación guardada');
+                setApprovalState(campaignData.approval);
             }
 
             approveBtn.addEventListener('click', () => {
@@ -1035,40 +998,116 @@
                     }
                 });
             });
+            
+            // --- LÓGICA PARA TEXTO EDITABLE Y GUARDADO GLOBAL ---
+            function saveTimelineLabels() {
+                if (!campaignData.timeline) return;
+                for (let i = 1; i <= 3; i++) {
+                    const dayLabelElement = document.getElementById(`timeline-day-${i}`);
+                    if (dayLabelElement && campaignData.timeline[i]) {
+                        campaignData.timeline[i].day = dayLabelElement.innerHTML;
+                    }
+                }
+            }
 
-            // --- FUNCIÓN PRINCIPAL DE CARGA DE DATOS DESDE FIRESTORE ---
-            function loadAllDataFromFirestore(doc) {
-                campaignData = doc.exists() ? doc.data() : {};
+            function loadTimelineLabels() {
+                if (!campaignData.timeline) return;
+                for (let i = 1; i <= 3; i++) {
+                    const dayLabelElement = document.getElementById(`timeline-day-${i}`);
+                    if (dayLabelElement && campaignData.timeline[i]) {
+                        dayLabelElement.innerHTML = campaignData.timeline[i].day;
+                    }
+                }
+            }
 
-                // Cargar contenido editable
-                if (campaignData.content) {
-                    for (const [id, content] of Object.entries(campaignData.content)) {
+
+            function loadAllTextChanges() {
+                if (campaignData.textContent) {
+                    for (const id in campaignData.textContent) {
                         const element = document.getElementById(id);
                         if (element) {
-                            element.innerHTML = content;
+                            element.innerHTML = campaignData.textContent[id];
                         }
                     }
                 }
+            }
 
+            function saveAllChanges() {
+                // Guardar textos editables
+                const editableIds = [
+                    'main-title', 'main-description',
+                    'metric-1-value', 'metric-1-desc',
+                    'metric-2-value', 'metric-2-desc',
+                    'metric-3-value', 'metric-3-desc',
+                    'execution-title', 'execution-description',
+                    'resources-title', 'resources-description',
+                    'results-title', 'results-description',
+                    'approval-title', 'approval-description'
+                ];
+
+                if (!campaignData.textContent) {
+                    campaignData.textContent = {};
+                }
+
+                editableIds.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        campaignData.textContent[id] = element.innerHTML;
+                    }
+                });
+
+                // Guardar la fase actual del timeline y las etiquetas de los días
+                saveCurrentTimelinePhase();
+                saveTimelineLabels();
+
+                // Guardar los datos de proyecciones (sliders)
+                saveProjections();
+
+                // Guardar todos los cambios en localStorage
+                saveCampaignData('¡Todos los cambios han sido guardados!');
+            }
+            
+            document.getElementById('save-all-btn').addEventListener('click', saveAllChanges);
+            document.getElementById('back-to-home-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                if(confirm("¿Deseas guardar los cambios antes de volver?")){
+                    saveAllChanges();
+                }
+                window.location.href = 'index.html';
+            });
+
+            // --- FUNCIÓN DE INICIALIZACIÓN ---
+            function initializeApp() {
+                loadCampaignData();
+
+                // Inicializar y cargar datos del timeline
+                if (!campaignData.timeline) {
+                    campaignData.timeline = defaultTimelineData;
+                }
+                loadTimelineLabels();
+                loadTimelinePhase(currentTimelineDay);
+                
+                loadAllTextChanges(); // Cargar textos editables
+                
                 // Cargar Emails, SMS, WhatsApp
-                updateEmailPreview(currentEmailId, campaignData);
+                updateEmailPreview(currentEmailId);
                 if (campaignData.sms) {
-                    smsEditors.forEach((editor, i) => {
-                        editor.value = campaignData.sms[`sms_${i+1}_content`] || editor.value;
-                    });
+                    smsEditors[0].value = campaignData.sms.sms_1_content;
+                    smsEditors[1].value = campaignData.sms.sms_2_content;
+                    smsEditors[2].value = campaignData.sms.sms_3_content;
                 }
                 if (campaignData.whatsapp) {
-                    waEditors.forEach((editor, i) => {
-                        editor.value = campaignData.whatsapp[`wa_${i+1}_content`] || editor.value;
-                    });
+                    waEditors[0].value = campaignData.whatsapp.wa_1_content;
+                    waEditors[1].value = campaignData.whatsapp.wa_2_content;
+                    waEditors[2].value = campaignData.whatsapp.wa_3_content;
                 }
 
                 // Cargar KPIs
                 if (campaignData.kpis) {
                     if (campaignData.kpis.projections) {
-                        openRateSlider.value = campaignData.kpis.projections.open_rate || 25;
-                        ctrSlider.value = campaignData.kpis.projections.ctr || 10;
-                        leadConversionSlider.value = campaignData.kpis.projections.lead_conversion || 30;
+                        openRateSlider.value = campaignData.kpis.projections.open_rate;
+                        ctrSlider.value = campaignData.kpis.projections.ctr;
+                        leadConversionSlider.value = campaignData.kpis.projections.lead_conversion;
                     }
                     if (campaignData.kpis.real_results) {
                         realOpensInput.value = campaignData.kpis.real_results.opens || '';
@@ -1082,27 +1121,9 @@
                 // Cargar Estado de Aprobación
                 setApprovalState(campaignData.approval);
             }
-
-            // --- INICIALIZACIÓN DE AUTENTICACIÓN Y DATOS ---
-            onAuthStateChanged(auth, async (user) => {
-                if (user) {
-                    campaignDocRef = doc(db, "artifacts", appId, "public/data/campaigns", "palo_alto_campaign_sept_2025");
-                    onSnapshot(campaignDocRef, (doc) => {
-                        loadAllDataFromFirestore(doc);
-                    });
-                } else {
-                    try {
-                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                            await signInWithCustomToken(auth, __initial_auth_token);
-                        } else {
-                            await signInAnonymously(auth);
-                        }
-                    } catch (error) {
-                        console.error("Error de autenticación:", error);
-                        showSaveNotification("No se pudo conectar con el servicio. Por favor, recargue la página.", true);
-                    }
-                }
-            });
+            
+            // Iniciar la aplicación
+            initializeApp();
         });
     </script>
 </body>
